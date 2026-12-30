@@ -1,0 +1,20 @@
+# Render Blueprint: API + MCP in one container (no Google Cloud Run).
+# Connect this repo in Render → New → Blueprint.
+services:
+  - type: web
+    name: retail-impact-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.allinone
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FRED_API_KEY
+        sync: false
+      - key: ALPHA_VANTAGE_API_KEY
+        sync: false
